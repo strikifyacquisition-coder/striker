@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Striker Acquisition Group | Services & Pricing</title>
+  <meta name="description" content="Choose from three premium service tiers designed for luxury real estate agents. Web design, social media, and ad campaigns starting at $100.">
+  <meta property="og:title" content="Striker Acquisition Group | Services & Pricing">
+  <meta property="og:description" content="Premium digital marketing packages for luxury real estate professionals. Starting at $100.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* === SERVICES PAGE STYLES === */
+
+    /* Pricing Grid */
+    .pricing__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 1024px) {
+      .pricing__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    /* Pricing Card */
+    .pricing-card {
+      background: var(--color-black-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Featured Card (Standard) */
+    .pricing-card--featured {
+      border: 2px solid var(--color-gold);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.1);
+    }
+
+    @media (min-width: 1024px) {
+      .pricing-card--featured {
+        transform: scale(1.05);
+        z-index: 1;
+      }
+
+      .pricing-card--featured:hover {
+        transform: scale(1.05) translateY(-6px);
+      }
+    }
+
+    .pricing-card__badge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold));
+      color: var(--color-black);
+      text-align: center;
+      padding: 0.5rem;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .pricing-card__header {
+      padding: 2.5rem 2rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .pricing-card--featured .pricing-card__header {
+      padding-top: 3.5rem;
+    }
+
+    .pricing-card__tier {
+      display: inline-block;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--color-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-card__name {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      color: var(--color-white);
+      margin-bottom: 1rem;
+    }
+
+    .pricing-card__range {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-white);
+      display: block;
+    }
+
+    .pricing-card__label {
+      font-size: var(--fs-small);
+      color: var(--color-gray);
+      display: block;
+      margin-top: 0.25rem;
+    }
+
+    /* Feature List */
+    .pricing-card__body {
+      padding: 2rem;
+      flex: 1;
+    }
+
+    .pricing-card__features {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .pricing-card__feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: var(--fs-small);
+      color: var(--color-gray);
+      line-height: 1.5;
+    }
+
+    .pricing-card__check {
+      color: var(--color-gold);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Footer / CTA */
+    .pricing-card__footer {
+      padding: 1.5rem 2rem 2rem;
+      text-align: center;
+    }
+
+    .pricing-card__retainer {
+      background: var(--color-gold-muted);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: var(--fs-small);
+      color: var(--color-gray);
+    }
+
+    .pricing-card__retainer strong {
+      color: var(--color-gold);
+      display: block;
+      font-size: 1.1rem;
+      margin-top: 0.25rem;
+    }
+
+    .pricing-card__retainer .save {
+      font-size: var(--fs-xs);
+      color: var(--color-gold-dark);
+      display: block;
+      margin-top: 0.25rem;
+    }
+
+    .pricing-card__footer .btn {
+      width: 100%;
+    }
+
+    /* Included Section */
+    .included__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .included__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+    }
+
+    .included__icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .included__item h4 {
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .included__item p {
+      font-size: var(--fs-small);
+    }
+
+    @media (min-width: 768px) {
+      .included__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .included__grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* FAQ */
+    .faq__list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq__item {
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .faq__question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--color-white);
+      text-align: left;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: color var(--transition);
+    }
+
+    .faq__question:hover {
+      color: var(--color-gold);
+    }
+
+    .faq__icon {
+      font-size: 1.5rem;
+      color: var(--color-gold);
+      transition: transform var(--transition);
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+
+    .faq__item--open .faq__icon {
+      transform: rotate(45deg);
+    }
+
+    .faq__answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq__answer p {
+      padding-bottom: 1.5rem;
+      font-size: var(--fs-small);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar__logo">
+        <span class="navbar__logo-icon">S</span>
+        <span class="navbar__logo-text">STRIKER</span>
+      </a>
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="navbar__menu" id="navMenu">
+        <li><a href="index.html" class="navbar__link">Home</a></li>
+        <li><a href="about.html" class="navbar__link">About</a></li>
+        <li><a href="services.html" class="navbar__link">Services</a></li>
+        <li><a href="contact.html" class="navbar__link navbar__link--cta">Get Started</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-label="Services hero">
+      <div class="page-hero__content">
+        <span class="section__eyebrow">Our Packages</span>
+        <h1>Packages Built for <span class="text-gold">Growth</span></h1>
+        <p>Choose the tier that fits your goals. Every package is designed to help luxury agents dominate their market.</p>
+      </div>
+    </section>
+
+    <!-- Pricing Cards -->
+    <section class="section" aria-label="Pricing tiers">
+      <div class="container">
+        <div class="pricing__grid">
+
+          <!-- TIER 1: BASIC -->
+          <div class="pricing-card reveal">
+            <div class="pricing-card__header">
+              <span class="pricing-card__tier">Tier 1</span>
+              <h3 class="pricing-card__name">BASIC</h3>
+              <div class="pricing-card__price">
+                <span class="pricing-card__range">$100 — $250</span>
+                <span class="pricing-card__label">per project</span>
+              </div>
+            </div>
+            <div class="pricing-card__body">
+              <ul class="pricing-card__features">
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Professional landing page OR website homepage (3-5 pages)
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  4 weeks of social media content creation & posting (2x per week)
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Basic SEO optimization
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Mobile-responsive design
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  1 round of revisions
+                </li>
+              </ul>
+            </div>
+            <div class="pricing-card__footer">
+              <div class="pricing-card__retainer">
+                3-Month Retainer
+                <strong>$400/mo</strong>
+                <span class="save">Save $350 vs. paying monthly</span>
+              </div>
+              <a href="contact.html?tier=basic" class="btn btn--outline">Get Started</a>
+            </div>
+          </div>
+
+          <!-- TIER 2: STANDARD (Featured) -->
+          <div class="pricing-card pricing-card--featured reveal reveal--delay-1">
+            <span class="pricing-card__badge">Most Popular</span>
+            <div class="pricing-card__header">
+              <span class="pricing-card__tier">Tier 2</span>
+              <h3 class="pricing-card__name">STANDARD</h3>
+              <div class="pricing-card__price">
+                <span class="pricing-card__range">$300 — $500</span>
+                <span class="pricing-card__label">per project</span>
+              </div>
+            </div>
+            <div class="pricing-card__body">
+              <ul class="pricing-card__features">
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Custom website build (5-8 pages) + Landing page
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  8 weeks of social media content creation & posting (3x per week)
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Google & Facebook ad campaign setup & optimization
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Basic email marketing template
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  2 rounds of revisions
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Competitor analysis report
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  SEO optimization + keyword research
+                </li>
+              </ul>
+            </div>
+            <div class="pricing-card__footer">
+              <div class="pricing-card__retainer">
+                3-Month Retainer
+                <strong>$550/mo</strong>
+                <span class="save">Save $650 vs. paying monthly</span>
+              </div>
+              <a href="contact.html?tier=standard" class="btn btn--primary">Get Started</a>
+            </div>
+          </div>
+
+          <!-- TIER 3: PREMIUM -->
+          <div class="pricing-card reveal reveal--delay-2">
+            <div class="pricing-card__header">
+              <span class="pricing-card__tier">Tier 3</span>
+              <h3 class="pricing-card__name">PREMIUM</h3>
+              <div class="pricing-card__price">
+                <span class="pricing-card__range">$600 — $700</span>
+                <span class="pricing-card__label">per project</span>
+              </div>
+            </div>
+            <div class="pricing-card__body">
+              <ul class="pricing-card__features">
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Full custom website build (8-12 pages) + Multiple landing pages
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  12 weeks of social media content creation & posting (4x per week)
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Done-for-you Google & Facebook ad campaigns with weekly optimization
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Full email marketing funnel setup
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Professional brand guidelines document
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Conversion rate optimization audit
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  3 rounds of revisions
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Competitor deep-dive analysis
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Monthly strategy & performance calls (4 calls)
+                </li>
+                <li class="pricing-card__feature">
+                  <span class="pricing-card__check">&#10003;</span>
+                  Custom analytics dashboard
+                </li>
+              </ul>
+            </div>
+            <div class="pricing-card__footer">
+              <div class="pricing-card__retainer">
+                3-Month Retainer
+                <strong>$850/mo</strong>
+                <span class="save">Save $1,250 vs. paying monthly</span>
+              </div>
+              <a href="contact.html?tier=premium" class="btn btn--outline">Get Started</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- What's Included -->
+    <section class="section" aria-label="What's included" style="background: var(--color-black-light);">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">Every Package Includes</span>
+          <h2>The Striker <span class="text-gold">Standard</span></h2>
+        </div>
+        <div class="included__grid">
+          <div class="included__item reveal">
+            <span class="included__icon" aria-hidden="true">&#128161;</span>
+            <div>
+              <h4>Strategy Consultation</h4>
+              <p>A personalized session to align your digital presence with your business goals.</p>
+            </div>
+          </div>
+          <div class="included__item reveal reveal--delay-1">
+            <span class="included__icon" aria-hidden="true">&#127919;</span>
+            <div>
+              <h4>Texas Market Insights</h4>
+              <p>Hyper-local data and trends specific to your target luxury markets.</p>
+            </div>
+          </div>
+          <div class="included__item reveal reveal--delay-2">
+            <span class="included__icon" aria-hidden="true">&#128222;</span>
+            <div>
+              <h4>Dedicated Support</h4>
+              <p>A real person on your side — not a chatbot, not a ticket queue.</p>
+            </div>
+          </div>
+          <div class="included__item reveal reveal--delay-3">
+            <span class="included__icon" aria-hidden="true">&#128200;</span>
+            <div>
+              <h4>Performance Reporting</h4>
+              <p>Clear, actionable reports so you always know what's working.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" aria-label="Frequently asked questions">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">FAQ</span>
+          <h2>Common <span class="text-gold">Questions</span></h2>
+        </div>
+        <div class="faq__list">
+          <div class="faq__item reveal">
+            <button class="faq__question" aria-expanded="false">
+              What's included in the retainer?
+              <span class="faq__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq__answer">
+              <p>Our retainer packages include ongoing content updates, performance monitoring, revision rounds, ad management (Standard & Premium), strategy calls, and performance reports. The exact inclusions depend on your tier — the higher the tier, the more comprehensive the support. Retainers save you significantly compared to paying for each service individually.</p>
+            </div>
+          </div>
+          <div class="faq__item reveal reveal--delay-1">
+            <button class="faq__question" aria-expanded="false">
+              How long until I see results?
+              <span class="faq__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq__answer">
+              <p>Most clients begin seeing measurable improvements within 30-60 days. Paid advertising campaigns can generate leads within the first week. SEO and organic social media growth typically takes 60-90 days to build momentum. Our performance-based approach means we're as invested in your results as you are.</p>
+            </div>
+          </div>
+          <div class="faq__item reveal reveal--delay-2">
+            <button class="faq__question" aria-expanded="false">
+              Do you work with agents outside Texas?
+              <span class="faq__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq__answer">
+              <p>While our core expertise is in the Texas luxury real estate market, we're open to working with agents in other markets. Our strategies are adaptable, though our deepest insights are in Texas markets including Dallas, Houston, Austin, San Antonio, and surrounding areas.</p>
+            </div>
+          </div>
+          <div class="faq__item reveal reveal--delay-3">
+            <button class="faq__question" aria-expanded="false">
+              Can I upgrade my package?
+              <span class="faq__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq__answer">
+              <p>Absolutely. Many clients start with the Basic or Standard tier and upgrade as they see results. We make the transition seamless — your existing assets and campaigns carry over, and we simply layer on additional services. You'll never lose any progress by upgrading.</p>
+            </div>
+          </div>
+          <div class="faq__item reveal reveal--delay-4">
+            <button class="faq__question" aria-expanded="false">
+              What if I need custom work?
+              <span class="faq__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq__answer">
+              <p>We build custom solutions all the time. If your needs don't fit neatly into one of our tiers, reach out through our contact form and select "Custom / Not Sure." We'll schedule a strategy call to understand your goals and create a tailored package just for you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner" aria-label="Call to action">
+      <div class="container">
+        <h2>Not Sure Which Tier Is Right?</h2>
+        <p>Let us help you find the perfect package for your goals and budget.</p>
+        <a href="contact.html" class="btn btn--dark btn--large">Get a Free Consultation</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <h3>STRIKER</h3>
+          <p>Premium digital marketing for Texas luxury real estate agents. We don't do average — we do exceptional.</p>
+        </div>
+        <div class="footer__links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__contact">
+          <h4>Get in Touch</h4>
+          <a href="mailto:hello@strikeracquisition.com">hello@strikeracquisition.com</a>
+          <a href="tel:+15125550199">(512) 555-0199</a>
+          <p>Austin, Texas</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Striker Acquisition Group. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
