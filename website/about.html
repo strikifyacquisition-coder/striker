@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Striker Acquisition Group | About Us</title>
+  <meta name="description" content="Learn about Striker Acquisition Group — a premium digital marketing agency built exclusively for luxury real estate agents in Texas.">
+  <meta property="og:title" content="Striker Acquisition Group | About Us">
+  <meta property="og:description" content="Built for the bold. We help luxury real estate professionals dominate their markets.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* === ABOUT PAGE STYLES === */
+
+    /* Brand Story */
+    .story__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .story__text h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .story__text p {
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .story__quote {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border-radius: var(--radius);
+      padding: 3rem;
+      position: relative;
+    }
+
+    .story__quote-mark {
+      font-family: var(--font-heading);
+      font-size: 5rem;
+      color: var(--color-gold);
+      opacity: 0.3;
+      line-height: 1;
+      position: absolute;
+      top: 1rem;
+      left: 1.5rem;
+    }
+
+    .story__quote blockquote {
+      font-family: var(--font-heading);
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-style: italic;
+      color: var(--color-white);
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .story__quote cite {
+      display: block;
+      margin-top: 1.25rem;
+      font-size: var(--fs-small);
+      font-style: normal;
+      color: var(--color-gold);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    @media (min-width: 1024px) {
+      .story__grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Values */
+    .values__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .value-card {
+      padding: 2.5rem 2rem;
+    }
+
+    .value-card__number {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--color-gold);
+      opacity: 0.6;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .value-card h3 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .value-card p {
+      font-size: var(--fs-small);
+    }
+
+    @media (min-width: 768px) {
+      .values__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Positioning Statement */
+    .positioning {
+      padding: var(--spacing-section) 0;
+      text-align: center;
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .positioning__text {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+      color: var(--color-white);
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .positioning__line {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+      border-radius: 2px;
+      margin: 2rem auto;
+    }
+
+    /* Founder */
+    .founder__card {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    .founder__avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold));
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--color-black);
+    }
+
+    .founder__card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .founder__role {
+      color: var(--color-gold);
+      font-size: var(--fs-small);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      display: block;
+      margin-bottom: 1.25rem;
+    }
+
+    .founder__card p {
+      font-size: var(--fs-small);
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar__logo">
+        <span class="navbar__logo-icon">S</span>
+        <span class="navbar__logo-text">STRIKER</span>
+      </a>
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="navbar__menu" id="navMenu">
+        <li><a href="index.html" class="navbar__link">Home</a></li>
+        <li><a href="about.html" class="navbar__link">About</a></li>
+        <li><a href="services.html" class="navbar__link">Services</a></li>
+        <li><a href="contact.html" class="navbar__link navbar__link--cta">Get Started</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-label="About hero">
+      <div class="page-hero__content">
+        <span class="section__eyebrow">About Us</span>
+        <h1>Built for the <span class="text-gold">Bold</span></h1>
+        <p>We're not just another marketing agency. We're your unfair advantage in the Texas luxury market.</p>
+      </div>
+    </section>
+
+    <!-- Brand Story -->
+    <section class="section" aria-label="Our story">
+      <div class="container">
+        <div class="story__grid">
+          <div class="story__text reveal">
+            <span class="section__eyebrow">Our Story</span>
+            <h2>Why We <span class="text-gold">Exist</span></h2>
+            <p>Striker Acquisition Group was born from a simple observation: luxury real estate agents are being underserved by generic marketing agencies that don't understand their world. Cookie-cutter strategies don't work when you're selling multi-million dollar properties.</p>
+            <p>We built Striker to be different. Every strategy, every design, every campaign is crafted specifically for the luxury market. We understand the psychology of high-net-worth buyers, the nuances of the Texas luxury landscape, and the competitive dynamics that separate top agents from the rest.</p>
+            <p>Our mission is clear: help people simplify the future of business and apply it to their current business so they don't have to guess where their business will stand in future markets.</p>
+          </div>
+          <div class="story__quote reveal reveal--right">
+            <span class="story__quote-mark" aria-hidden="true">"</span>
+            <blockquote>We don't build websites. We build digital empires for agents who refuse to settle for anything less than extraordinary.</blockquote>
+            <cite>— Striker Acquisition Group</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission & Values -->
+    <section class="section" aria-label="Core values" style="background: var(--color-black-light);">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">What Drives Us</span>
+          <h2>Our Core <span class="text-gold">Values</span></h2>
+        </div>
+        <div class="values__grid">
+          <div class="card value-card reveal">
+            <span class="value-card__number">01</span>
+            <h3>Relentless Results</h3>
+            <p>We're not satisfied until you are. Every decision we make is driven by measurable outcomes — more leads, higher conversions, stronger brand recognition.</p>
+          </div>
+          <div class="card value-card reveal reveal--delay-1">
+            <span class="value-card__number">02</span>
+            <h3>Premium Standards</h3>
+            <p>In the luxury market, mediocrity is invisible. We hold ourselves to the same premium standard your clients expect from you — nothing less than exceptional.</p>
+          </div>
+          <div class="card value-card reveal reveal--delay-2">
+            <span class="value-card__number">03</span>
+            <h3>Radical Transparency</h3>
+            <p>No hidden fees, no vanity metrics, no smoke and mirrors. You'll always know exactly what we're doing, why we're doing it, and what results it's generating.</p>
+          </div>
+          <div class="card value-card reveal reveal--delay-3">
+            <span class="value-card__number">04</span>
+            <h3>Client Obsession</h3>
+            <p>Your success is our success. We treat your business like our own — because in a way, it is. When you grow, we grow. That's the Striker difference.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Positioning Statement -->
+    <section class="positioning" aria-label="Positioning statement">
+      <div class="container reveal">
+        <div class="positioning__line"></div>
+        <p class="positioning__text">
+          We don't work with everyone. We work with <span class="text-gold">the best</span> agents who demand <span class="text-gold">the best</span> marketing.
+        </p>
+        <div class="positioning__line"></div>
+      </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="section" aria-label="Our team">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">Leadership</span>
+          <h2>Meet the <span class="text-gold">Founder</span></h2>
+        </div>
+        <div class="card founder__card reveal">
+          <div class="founder__avatar" aria-hidden="true">S</div>
+          <h3>Founder & CEO</h3>
+          <span class="founder__role">Striker Acquisition Group</span>
+          <p>A digital marketing strategist with a passion for helping luxury real estate professionals build brands that dominate. Focused on delivering premium results in the Texas market, combining cutting-edge digital strategies with deep industry knowledge to help agents close more deals, faster.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner" aria-label="Call to action">
+      <div class="container">
+        <h2>Ready to Work with the Best?</h2>
+        <p>Let's build something extraordinary together.</p>
+        <a href="contact.html" class="btn btn--dark btn--large">Start the Conversation</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <h3>STRIKER</h3>
+          <p>Premium digital marketing for Texas luxury real estate agents. We don't do average — we do exceptional.</p>
+        </div>
+        <div class="footer__links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__contact">
+          <h4>Get in Touch</h4>
+          <a href="mailto:hello@strikeracquisition.com">hello@strikeracquisition.com</a>
+          <a href="tel:+15125550199">(512) 555-0199</a>
+          <p>Austin, Texas</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Striker Acquisition Group. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
